@@ -1,0 +1,121 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Isolate.ViewModels"
+             xmlns:models="clr-namespace:Isolate.Models"
+             xmlns:conv="clr-namespace:Isolate.Converters"
+             x:Class="Isolate.Views.LibraryView"
+             x:DataType="vm:MainWindowViewModel">
+
+    <UserControl.Resources>
+        <conv:ByteArrayToBitmapConverter x:Key="BytesToBitmap"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="20,16,20,8">
+            <Button Content="All"             Classes="pill"/>
+            <Button Content="Lossless"        Classes="pill"/>
+            <Button Content="Standard"        Classes="pill"/>
+            <Button Content="Recently Added"  Classes="pill"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Margin="20,0,20,12"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:DataType="models:TrackModel"
+                          ItemsSource="{Binding Tracks}">
+                <ItemsControl.DataTemplates>
+                    <DataTemplate DataType="models:TrackModel">
+                        <Border Width="200" Margin="0,0,16,16"
+                                Background="{StaticResource SurfaceBrush}"
+                                CornerRadius="12"
+                                Padding="12"
+                                Cursor="Hand"
+                                Tapped="OnCardTapped">
+                            <Border.Styles>
+                                <Style Selector="Border:pointerover">
+                                    <Setter Property="Background" Value="{StaticResource SurfaceElevatedBrush}"/>
+                                </Style>
+                            </Border.Styles>
+                            <StackPanel>
+                                <Border Width="176" Height="176"
+                                        CornerRadius="8"
+                                        Background="{StaticResource SurfaceElevatedBrush}"
+                                        ClipToBounds="True">
+                                    <Grid>
+                                        <TextBlock Text="&#x266B;"
+                                                   FontSize="42"
+                                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                        <Image Source="{Binding AlbumArtBytes, Converter={StaticResource BytesToBitmap}}"
+                                               Width="176" Height="176"
+                                               Stretch="UniformToFill"/>
+                                    </Grid>
+                                </Border>
+                                <TextBlock Text="{Binding Title}"
+                                           FontFamily="{StaticResource AppFontFamily}"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryTextBrush}"
+                                           TextTrimming="CharacterEllipsis"
+                                           Margin="0,12,0,2"/>
+                                <TextBlock Text="{Binding Artist}"
+                                           FontFamily="{StaticResource AppFontFamily}"
+                                           FontSize="12"
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           TextTrimming="CharacterEllipsis"
+                                           Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Border IsVisible="{Binding IsBitPerfectLossless}"
+                                            Classes="lossless-badge"
+                                            HorizontalAlignment="Left">
+                                        <TextBlock Text="100% LOSSLESS"
+                                                   Classes="lossless-badge-text"/>
+                                    </Border>
+                                    <Border IsVisible="{Binding !IsBitPerfectLossless}"
+                                            Classes="standard-badge"
+                                            HorizontalAlignment="Left">
+                                        <TextBlock Text="STANDARD QUALITY (LOSSY)"
+                                                   Classes="standard-badge-text"/>
+                                    </Border>
+                                </Grid>
+                                <Button Content="Edit details"
+                                        FontSize="11"
+                                        FontFamily="{StaticResource AppFontFamily}"
+                                        Background="Transparent"
+                                        Foreground="{StaticResource SecondaryTextBrush}"
+                                        BorderThickness="0"
+                                        Padding="0"
+                                        Margin="0,4,0,0"
+                                        HorizontalAlignment="Left"
+                                        Cursor="Hand"
+                                        Click="OnEditTrack"/>
+                                <Button Content="Delete"
+                                        FontSize="11"
+                                        FontFamily="{StaticResource AppFontFamily}"
+                                        Background="Transparent"
+                                        Foreground="#E53935"
+                                        BorderThickness="0"
+                                        Padding="0"
+                                        Margin="0,2,0,0"
+                                        HorizontalAlignment="Left"
+                                        Cursor="Hand"
+                                        Click="OnDeleteTrack"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.DataTemplates>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
