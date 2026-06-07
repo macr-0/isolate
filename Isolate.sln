@@ -1,0 +1,28 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.0.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Isolate", "src\Isolate.csproj", "{1D2A6A1A-9C8A-4F4A-9C9B-7E8A1A2B3C4D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Isolate.SmokeTest", "tests\Isolate.SmokeTest\Isolate.SmokeTest.csproj", "{2E3B7B2B-AD9B-505B-A07C-8F9B2B3C5D5E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1D2A6A1A-9C8A-4F4A-9C9B-7E8A1A2B3C4D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D2A6A1A-9C8A-4F4A-9C9B-7E8A1A2B3C4D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D2A6A1A-9C8A-4F4A-9C9B-7E8A1A2B3C4D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D2A6A1A-9C8A-4F4A-9C9B-7E8A1A2B3C4D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E3B7B2B-AD9B-505B-A07C-8F9B2B3C5D5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E3B7B2B-AD9B-505B-A07C-8F9B2B3C5D5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E3B7B2B-AD9B-505B-A07C-8F9B2B3C5D5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E3B7B2B-AD9B-505B-A07C-8F9B2B3C5D5E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Isolate.ViewModels"
+        xmlns:conv="clr-namespace:Isolate.Converters"
+        x:Class="Isolate.Views.EditTrackDialog"
+        x:DataType="vm:EditTrackViewModel"
+        Title="Edit Track Details"
+        Width="480"
+        WindowStartupLocation="CenterOwner"
+        SizeToContent="Height"
+        CanResize="False"
+        Background="{StaticResource BackgroundBrush}"
+        Foreground="{StaticResource PrimaryTextBrush}"
+        FontFamily="{StaticResource AppFontFamily}">
+
+    <Window.Resources>
+        <conv:ByteArrayToBitmapConverter x:Key="BytesToBitmap"/>
+    </Window.Resources>
+
+    <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Title" Classes="caption" VerticalAlignment="Center" Margin="0,0,12,8"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Title}" Margin="0,0,0,8"/>
+
+        <!-- Artist -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Artist" Classes="caption" VerticalAlignment="Center" Margin="0,0,12,8"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Artist}" Margin="0,0,0,8"/>
+
+        <!-- Album -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Album" Classes="caption" VerticalAlignment="Center" Margin="0,0,12,8"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Album}" Margin="0,0,0,8"/>
+
+        <!-- Album Artist -->
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Album Artist" Classes="caption" VerticalAlignment="Center" Margin="0,0,12,8"/>
+        <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding AlbumArtist}" Margin="0,0,0,8"/>
+
+        <!-- Genre -->
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Genre" Classes="caption" VerticalAlignment="Center" Margin="0,0,12,8"/>
+        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Genre}" Margin="0,0,0,8"/>
+
+        <!-- Year -->
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="Year" Classes="caption" VerticalAlignment="Center" Margin="0,0,12,8"/>
+        <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Year}" Margin="0,0,0,8"/>
+
+        <!-- Track Number -->
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="Track #" Classes="caption" VerticalAlignment="Center" Margin="0,0,12,8"/>
+        <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding TrackNumber}" Margin="0,0,0,8"/>
+
+        <!-- Album Art -->
+        <TextBlock Grid.Row="7" Grid.Column="0" Text="Album Art" Classes="caption" VerticalAlignment="Center" Margin="0,0,12,8"/>
+        <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,8">
+            <Border Width="48" Height="48" CornerRadius="4" Background="{StaticResource SurfaceElevatedBrush}" ClipToBounds="True">
+                <Image Source="{Binding AlbumArtBytes, Converter={StaticResource BytesToBitmap}}"
+                       Width="48" Height="48" Stretch="UniformToFill"/>
+            </Border>
+            <Button Content="Browse" Classes="pill" Margin="8,0,0,0" Click="OnBrowseAlbumArt"/>
+            <Button Content="Clear" Classes="pill" Margin="8,0,0,0" Click="OnClearAlbumArt"/>
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
+                    Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button Content="Cancel" Width="100" Height="32" Margin="0,0,8,0" Click="OnCancel"/>
+            <Button Content="Save" Width="100" Height="32" Click="OnSave"
+                    Background="{StaticResource AccentBrush}" Foreground="White"/>
+        </StackPanel>
+    </Grid>
+</Window>

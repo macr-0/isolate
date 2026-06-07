@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="BackgroundBrush"      Color="{StaticResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush"         Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="{StaticResource SurfaceElevatedColor}"/>
+    <SolidColorBrush x:Key="DividerBrush"         Color="{StaticResource DividerColor}"/>
+
+    <SolidColorBrush x:Key="PrimaryTextBrush"     Color="{StaticResource PrimaryTextColor}"/>
+    <SolidColorBrush x:Key="SecondaryTextBrush"   Color="{StaticResource SecondaryTextColor}"/>
+    <SolidColorBrush x:Key="DisabledTextBrush"    Color="{StaticResource DisabledTextColor}"/>
+
+    <SolidColorBrush x:Key="AccentBrush"          Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentHoverBrush"     Color="{StaticResource AccentHoverColor}"/>
+    <SolidColorBrush x:Key="AccentMutedBrush"     Color="{StaticResource AccentMutedColor}"/>
+
+    <!-- Quality-badge brushes. -->
+    <SolidColorBrush x:Key="LosslessNeonBrush"     Color="{StaticResource LosslessNeonColor}"/>
+    <SolidColorBrush x:Key="LosslessNeonGlowBrush" Color="{StaticResource LosslessNeonGlowColor}"/>
+    <SolidColorBrush x:Key="LossyCharcoalBrush"    Color="{StaticResource LossyCharcoalColor}"/>
+    <SolidColorBrush x:Key="LossyCharcoalBorderBrush" Color="{StaticResource LossyCharcoalBorderColor}"/>
+    <SolidColorBrush x:Key="LossyMutedTextBrush"   Color="{StaticResource LossyMutedTextColor}"/>
+
+    <SolidColorBrush x:Key="OverlayBrush"         Color="{StaticResource OverlayColor}"/>
+    <SolidColorBrush x:Key="GlassBrush"           Color="{StaticResource GlassColor}"/>
+
+    <LinearGradientBrush x:Key="BackgroundGradientBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Color="#FF121212" Offset="0.0"/>
+        <GradientStop Color="#FF0A0A0A" Offset="1.0"/>
+    </LinearGradientBrush>
+
+</ResourceDictionary>

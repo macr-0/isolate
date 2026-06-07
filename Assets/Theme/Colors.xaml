@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="BackgroundColor">#FF121212</Color>
+    <Color x:Key="SurfaceColor">#FF1E1E1E</Color>
+    <Color x:Key="SurfaceElevatedColor">#FF252525</Color>
+    <Color x:Key="DividerColor">#FF2A2A2A</Color>
+
+    <Color x:Key="PrimaryTextColor">#FFFFFFFF</Color>
+    <Color x:Key="SecondaryTextColor">#FF8E8E8E</Color>
+    <Color x:Key="DisabledTextColor">#FF5A5A5A</Color>
+
+    <Color x:Key="AccentColor">#FF1DB954</Color>
+    <Color x:Key="AccentHoverColor">#FF1ED760</Color>
+    <Color x:Key="AccentMutedColor">#FF145A32</Color>
+
+    <!-- Quality-badge palette: neon teal (lossless) vs charcoal gray (lossy). -->
+    <Color x:Key="LosslessNeonColor">#FF1FE0C5</Color>
+    <Color x:Key="LosslessNeonGlowColor">#661FE0C5</Color>
+    <Color x:Key="LossyCharcoalColor">#FF3A3A3A</Color>
+    <Color x:Key="LossyCharcoalBorderColor">#FF4A4A4A</Color>
+    <Color x:Key="LossyMutedTextColor">#FFD0D0D0</Color>
+
+    <Color x:Key="OverlayColor">#CC000000</Color>
+    <Color x:Key="GlassColor">#1AFFFFFF</Color>
+
+</ResourceDictionary>

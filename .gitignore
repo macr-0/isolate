@@ -1,0 +1,20 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.DotSettings
+*.nupkg
+packages/
+*.cache
+*.log
+
+## IDE
+.idea/
+.vs/
+.vscode/
+*.sln.DotSettings
+
+## OS
+Thumbs.db
+.DS_Store

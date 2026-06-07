@@ -1,0 +1,180 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Isolate.ViewModels"
+             xmlns:conv="clr-namespace:Isolate.Converters"
+             x:Class="Isolate.Views.PlayerBar"
+             x:DataType="vm:PlayerBarViewModel"
+             Background="Transparent">
+
+    <UserControl.Resources>
+        <conv:ByteArrayToBitmapConverter x:Key="BytesToBitmap"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid Margin="20,4,20,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <Grid Width="56" Height="56" ClipToBounds="True">
+                    <Border CornerRadius="8" Background="{StaticResource SurfaceElevatedBrush}"/>
+                    <Grid>
+                        <Path Data="M 8,8 L 8,20 C 8,23 5,23 4,22 C 3,21 3,19 4,18 C 5,17 8,18 8,18 M 8,10 L 20,7 L 20,17 C 20,20 17,20 16,19 C 15,18 15,16 16,15 C 17,14 20,15 20,15"
+                              Stroke="{StaticResource SecondaryTextBrush}"
+                              StrokeThickness="1.5"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Stretch="Uniform" Width="28" Height="28"/>
+                        <Image Source="{Binding CurrentTrack.AlbumArtBytes, Converter={StaticResource BytesToBitmap}}"
+                               Width="56" Height="56"
+                               Stretch="UniformToFill"/>
+                    </Grid>
+                </Grid>
+                <StackPanel VerticalAlignment="Center" Margin="12,0,0,0">
+                    <TextBlock Text="{Binding Title}"
+                               FontFamily="{StaticResource AppFontFamily}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource PrimaryTextBrush}"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Artist}"
+                               FontFamily="{StaticResource AppFontFamily}"
+                               FontSize="12"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Classes="icon" ToolTip.Tip="Shuffle">
+                        <Path Data="M 4,20 L 21,3 M 16,3 L 21,3 L 21,8 M 21,16 L 21,21 L 16,21 M 15,15 L 21,21 M 4,4 L 9,9"
+                              Stroke="{StaticResource PrimaryTextBrush}"
+                              StrokeThickness="2"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Stretch="Uniform" Width="20" Height="20"/>
+                    </Button>
+                    <Button Classes="icon" ToolTip.Tip="Previous"
+                            Command="{Binding PreviousCommand}">
+                        <Path Data="M 19,20 L 9,12 L 19,4 Z M 5,19 L 7,19 L 7,5 L 5,5 Z"
+                              Fill="{StaticResource PrimaryTextBrush}"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Stretch="Uniform" Width="20" Height="20"/>
+                    </Button>
+                    <Button Classes="accent" ToolTip.Tip="Play / Pause"
+                            Command="{Binding PlayPauseCommand}">
+                        <Grid Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Path Data="M 5,3 L 5,21 L 22,12 Z" Fill="White" IsVisible="{Binding !IsPlaying}"/>
+                            <Path Data="M 5,3 L 9,3 L 9,21 L 5,21 Z M 15,3 L 19,3 L 19,21 L 15,21 Z" Fill="White" IsVisible="{Binding IsPlaying}"/>
+                        </Grid>
+                    </Button>
+                    <Button Classes="icon" ToolTip.Tip="Next"
+                            Command="{Binding NextCommand}">
+                        <Path Data="M 5,4 L 15,12 L 5,20 Z M 17,5 L 19,5 L 19,19 L 17,19 Z"
+                              Fill="{StaticResource PrimaryTextBrush}"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Stretch="Uniform" Width="20" Height="20"/>
+                    </Button>
+                    <Button Classes="icon" ToolTip.Tip="Repeat">
+                        <Path Data="M 23,4 L 23,10 L 17,10 M 20.49,15 A 9,9 0 1 1 18.37,5.64 L 23,10"
+                              Stroke="{StaticResource PrimaryTextBrush}"
+                              StrokeThickness="2"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Stretch="Uniform" Width="20" Height="20"/>
+                    </Button>
+                </StackPanel>
+
+                <Grid Margin="0,2,0,0" Width="460" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{Binding CurrentTimeText}"
+                               FontFamily="{StaticResource AppFontFamily}"
+                               FontSize="12"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               VerticalAlignment="Center"
+                               MinWidth="32" TextAlignment="Right"/>
+                    <Slider Grid.Column="1"
+                            Classes="progress"
+                            Minimum="0"
+                            Maximum="{Binding TotalSeconds}"
+                            Value="{Binding PositionSeconds, Mode=TwoWay}"
+                            Margin="10,0"
+                            VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding TotalTimeText}"
+                               FontFamily="{StaticResource AppFontFamily}"
+                               FontSize="12"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               VerticalAlignment="Center"
+                               MinWidth="32"/>
+                </Grid>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Classes="icon" ToolTip.Tip="Lyrics"
+                            Command="{Binding ToggleLyricsCommand}"
+                            IsVisible="{Binding HasLyrics}">
+                        <Path Data="M 5,4 C 5,4 4,4 4,5 C 4,6 5,6 5,6 L 9,6 C 9,6 10,6 10,5 C 10,4 9,4 9,4 Z M 2,9 C 2,9 1,9 1,10 C 1,11 2,11 2,11 L 8,11 C 8,11 9,11 9,10 C 9,9 8,9 8,9 Z M 2,14 C 2,14 1,14 1,15 C 1,16 2,16 2,16 L 7,16 C 7,16 8,16 8,15 C 8,14 7,14 7,14 Z"
+                              Fill="{StaticResource PrimaryTextBrush}"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Stretch="Uniform" Width="18" Height="18"/>
+                    </Button>
+                    <Button Classes="icon" ToolTip.Tip="Mute"
+                            Command="{Binding MuteCommand}">
+                        <Grid Width="28" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Path Data="M 4,10 L 9,10 L 13,5 L 13,23 L 9,18 L 4,18 Z"
+                                  Fill="{StaticResource PrimaryTextBrush}"/>
+                            <Path Data="M 16,12 Q 18,14 16,16"
+                                  Stroke="{StaticResource PrimaryTextBrush}"
+                                  StrokeThickness="2" StrokeLineCap="Round"
+                                  IsVisible="{Binding IsVolumeLow}"/>
+                            <Path Data="M 16,12 Q 18,14 16,16 M 18,10 Q 21,14 18,18"
+                                  Stroke="{StaticResource PrimaryTextBrush}"
+                                  StrokeThickness="2" StrokeLineCap="Round"
+                                  IsVisible="{Binding IsVolumeMedium}"/>
+                            <Path Data="M 16,12 Q 18,14 16,16 M 18,10 Q 21,14 18,18 M 20,8 Q 24,14 20,20"
+                                  Stroke="{StaticResource PrimaryTextBrush}"
+                                  StrokeThickness="2" StrokeLineCap="Round"
+                                  IsVisible="{Binding IsVolumeHigh}"/>
+                            <Path Data="M 16,11 L 21,16 M 21,11 L 16,16"
+                                  Stroke="{StaticResource PrimaryTextBrush}"
+                                  StrokeThickness="2" StrokeLineCap="Round"
+                                  IsVisible="{Binding IsVolumeOff}"/>
+                        </Grid>
+                    </Button>
+                    <Slider Classes="volume"
+                            Minimum="0" Maximum="100"
+                            Value="{Binding Volume, Mode=TwoWay}"
+                            VerticalAlignment="Center"
+                            Margin="6,0,0,0"/>
+                </StackPanel>
+
+                <Grid HorizontalAlignment="Right" Margin="0,2,0,0">
+                    <Border IsVisible="{Binding IsLosslessBadgeVisible}"
+                            Classes="lossless-badge">
+                        <TextBlock Text="{Binding QualityBadgeText}"
+                                   Classes="lossless-badge-text"/>
+                    </Border>
+                    <Border IsVisible="{Binding IsStandardBadgeVisible}"
+                            Classes="standard-badge">
+                        <TextBlock Text="{Binding QualityBadgeText}"
+                                   Classes="standard-badge-text"/>
+                    </Border>
+                    <Border IsVisible="{Binding IsUnknownBadgeVisible}"
+                            Classes="unknown-badge">
+                        <TextBlock Text="100% LOSSLESS"
+                                   Classes="unknown-badge-text"/>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</UserControl>
